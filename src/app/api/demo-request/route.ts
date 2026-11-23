@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { DEMO_ROLES, demoRequestSchema, type DemoRequest } from "@/lib/demo-request";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, WHATSAPP_NUMBER } from "@/lib/site";
 
 const WINDOW_MS = 10 * 60_000;
 const MAX_PER_WINDOW = 5;
@@ -120,7 +120,7 @@ export async function POST(request: NextRequest) {
   if (!env) {
     console.error("[demo-request] missing SUPABASE_URL / SUPABASE_ANON_KEY / RESEND_API_KEY / DEMO_REQUEST_TO");
     return NextResponse.json(
-      { error: `We couldn't submit the form right now. Please email ${CONTACT_EMAIL} or message +233 53 537 8349 on WhatsApp.` },
+      { error: `We couldn't submit the form right now. Please email ${CONTACT_EMAIL} or message ${WHATSAPP_NUMBER} on WhatsApp.` },
       { status: 500 }
     );
   }
@@ -140,7 +140,7 @@ export async function POST(request: NextRequest) {
   if (!saved && !emailed) {
     return NextResponse.json(
       {
-        error: `Could not deliver your request. Please try again, or reach us at ${CONTACT_EMAIL} or +233 53 537 8349 on WhatsApp.`,
+        error: `Could not deliver your request. Please try again, or reach us at ${CONTACT_EMAIL} or ${WHATSAPP_NUMBER} on WhatsApp.`,
       },
       { status: 502 }
     );
