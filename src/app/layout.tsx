@@ -26,7 +26,7 @@ const STRUCTURED_DATA = {
           email: CONTACT_EMAIL,
           telephone: WHATSAPP_E164,
           contactType: "sales",
-          areaServed: "AF",
+          areaServed: { "@type": "Place", name: "Africa" },
           availableLanguage: ["en"],
         },
       ],
