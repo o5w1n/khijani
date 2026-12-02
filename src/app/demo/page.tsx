@@ -2,19 +2,16 @@ import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import DemoForm from "@/components/DemoForm";
+import { buildPageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Request a demo — Khijani Africa",
   description:
     "See Khijani in a real classroom. Tell us about your school and we'll arrange a walkthrough of conundrums, Cascade Games, the teacher portal and the 6-dimension Khijani Index.",
-  alternates: { canonical: "/demo" },
-  openGraph: {
-    title: "Request a demo — Khijani Africa",
-    description:
-      "Arrange a school walkthrough of Khijani's conundrums, Cascade Games, teacher portal and Khijani Index.",
-    url: "/demo",
-  },
-};
+  ogDescription:
+    "Arrange a school walkthrough of Khijani's conundrums, Cascade Games, teacher portal and Khijani Index.",
+  path: "/demo",
+});
 
 const STEPS = [
   "We reply within two working days to find a time that suits you.",

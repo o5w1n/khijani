@@ -1,6 +1,7 @@
 "use client";
 
 import { Reveal } from "@/components/Reveal";
+import { WHATSAPP_URL } from "@/lib/site";
 
 const singleClassPoints = [
   "One class using KH- four-digit student codes",
@@ -134,7 +135,7 @@ export default function PricingBento() {
         <p className="mt-10 text-[16px] italic text-ink-faint">
           Have a quick question before booking?{" "}
           <a
-            href="https://wa.me/233535378349"
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-[40px] items-center text-[16px] font-medium text-green underline underline-offset-4 decoration-green/50 hover:text-terra-ink hover:decoration-terra-ink transition-colors"

@@ -2,7 +2,46 @@ import type { Metadata } from "next";
 import { Fraunces, Newsreader, JetBrains_Mono } from "next/font/google";
 import MotionProvider from "@/components/MotionProvider";
 import "./globals.css";
-import { SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import {
+  CONTACT_EMAIL,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+  WHATSAPP_E164,
+} from "@/lib/site";
+
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/icon.png`,
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          email: CONTACT_EMAIL,
+          telephone: WHATSAPP_E164,
+          contactType: "sales",
+          areaServed: { "@type": "Country", name: "Ghana" },
+          availableLanguage: ["en"],
+        },
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      description: SITE_DESCRIPTION,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      inLanguage: "en-GB",
+    },
+  ],
+} as const;
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -33,8 +72,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_TITLE,
   alternates: { canonical: "/" },
-  description:
-    "Real African dilemmas. Multiple perspectives. Hard decisions. No easy answers. Khijani builds critical thinkers through live classroom conundrums scored by the Khijani Index.",
+  description: SITE_DESCRIPTION,
   openGraph: {
     type: "website",
     url: "/",
@@ -68,6 +106,11 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
+        {/* Safe: STRUCTURED_DATA is a static module-level constant containing no user input. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
+        />
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

@@ -1,9 +1,9 @@
 # Cookie Policy
 
-**Last updated: 15th June, 2026** · Version 1.0
+**Last updated: 2 December 2026** · Version 1.1
 
 This Cookie Policy explains how **KHIJANI COGNITIVE SYSTEMS LIMITED** ("Khijani") uses cookies and
-similar technologies across the Khijani platform — the marketing website, the teacher/admin portal, and the student app. It should be read together with our [Privacy Policy](privacy-policy.md).
+similar technologies across the Khijani platform — the marketing website, the teacher/admin portal, and the student app. It should be read together with our [Privacy Policy](/privacy).
 
 ---
 
@@ -15,17 +15,17 @@ sites function, remember preferences, keep you signed in, and understand usage.
 
 ## 2. How we use them, by surface
 
-### Marketing website ([WEBSITE URL])
+### Marketing website (https://www.khijani.africa)
 - **Strictly necessary** — for core site functionality and security.
 - **Analytics** (if enabled) — to understand how visitors use the site so we can
   improve it.
 
-### Teacher/admin portal ([PORTAL URL])
+### Teacher/admin portal (https://portal.khijani.africa)
 - **Strictly necessary** — authentication and session cookies that keep teachers and
   administrators securely signed in and the portal working. These cannot be switched
   off without breaking the service.
 
-### Student app ([APP URL])
+### Student app (https://app.khijani.africa)
 - **Strictly necessary only** — the app uses only what is needed for it to function
   (e.g. maintaining a session during an activity). We do **not** use advertising or
   cross-site tracking cookies in the student app.
@@ -45,7 +45,7 @@ collected via cookies.
 
 Some cookies may be set by trusted service providers acting on our behalf (for
 example, hosting or analytics), as described in our
-[Privacy Policy](privacy-policy.md).
+[Privacy Policy](/privacy).
 
 ## 5. Your choices
 
@@ -61,4 +61,4 @@ applies from its "Last updated" date.
 
 ## 7. Contact
 
-Questions about cookies: **[PRIVACY EMAIL]**.
+Questions about cookies: **khijaniafricaa@gmail.com**.
