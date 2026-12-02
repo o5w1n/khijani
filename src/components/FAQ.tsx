@@ -7,36 +7,24 @@ import { Reveal } from "@/components/Reveal";
 
 const faqs = [
   {
-    q: "What is Khijani?",
-    a: "Khijani is a classroom platform that helps teachers run structured critical thinking lessons through two activities: live classroom conundrums (scenario, stakeholders, vote, and reflection) and branching Cascade Games. Every session updates a student's 6-dimension Khijani Index.",
+    q: "Which students is it for?",
+    a: "Upper primary to early senior high, roughly ages 9 to 16. Each conundrum is marked Beginner, Medium or Advanced.",
   },
   {
-    q: "How does the Khijani Index work?",
-    a: "The Khijani Index scores six dimensions of critical thinking: Reasoning Quality, Evidence Use, Systems Thinking, Adaptability, Reflection, and Perspective. It evaluates how clearly students weigh competing evidence and revise their views rather than grading a single 'right' answer.",
+    q: "What devices do we need?",
+    a: "Any web browser: computer lab, tablets or phones. Pages are light enough for school Wi-Fi or mobile data, and shared devices work fine.",
   },
   {
-    q: "What age groups is Khijani designed for?",
-    a: "Khijani offers Beginner, Medium, and Advanced briefs and games tailored for students aged 9 to 16 across upper primary, Junior High School (JHS), and early Senior High School (SHS). Reading complexity and stakeholder nuance scale by level.",
+    q: "How is student data handled?",
+    a: "Students join with a short code. They don't need an email address or password, so we hold very little about them, and each school sees only its own classes.",
   },
   {
-    q: "Do students need email addresses or passwords?",
-    a: "No. Teachers open a live classroom session and students join using a short KH- four-digit class code (for example KH-1042) alongside their first name — no student email addresses, passwords, or app downloads.",
+    q: "How long does a lesson take?",
+    a: "A conundrum fits in one lesson period, around 40 minutes. A Cascade Game takes less.",
   },
   {
-    q: "What devices and internet connection do we need?",
-    a: "Khijani runs in any standard web browser on school computer labs, tablets, or smartphones. Pages are lightweight for regular school Wi-Fi or mobile data and work smoothly in shared-device classrooms.",
-  },
-  {
-    q: "How is student data protected?",
-    a: "Because students join with a class code and first name only, Khijani avoids collecting unnecessary personal student data. School accounts follow Ghana Data Protection Act standards and strict role-based classroom isolation.",
-  },
-  {
-    q: "How long does a lesson take, and does it fit our curriculum?",
-    a: "A full conundrum runs in 25 to 45 minutes inside a standard lesson period, while Cascade Games fit shorter blocks. Topics complement Ghana Standards-Based, IGCSE Global Perspectives, IB Humanities, Social Studies, and Civic Education.",
-  },
-  {
-    q: "Can schools add local dilemmas and how do we start?",
-    a: "Yes. Partner schools can collaborate with our team to add local school scenarios alongside our shared library. Every school starts with a live 30-minute walkthrough where we set up your school admin account and help run your first class.",
+    q: "How do we start?",
+    a: "Book a 30-minute walkthrough. We set up your school's account and help you run the first lesson. We can also add dilemmas from your own area.",
   },
 ];
 
@@ -53,7 +41,7 @@ export default function FAQ() {
           {/* Left sticky heading */}
           <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
             <Reveal>
-              <p className="folio text-green mb-4">FAQ</p>
+              <p className="folio text-green mb-4">Questions</p>
               <h2
                 className="font-display font-bold text-ink leading-[1.06] text-balance mb-6"
                 style={{ fontSize: "clamp(30px, 3.5vw, 44px)" }}
@@ -61,11 +49,6 @@ export default function FAQ() {
                 Common questions from{" "}
                 <span className="italic font-medium">school leaders.</span>
               </h2>
-              <div className="kente-rule w-16 mb-6" aria-hidden="true" />
-              <p className="text-[16px] text-ink-soft leading-[1.65]">
-                Clear answers on classroom setup, devices, student privacy, and
-                curriculum fit.
-              </p>
             </Reveal>
           </div>
 

@@ -29,7 +29,6 @@ export default function CtaBanner() {
 
       <div className="relative z-10 max-w-[1280px] mx-auto px-6 md:px-10 py-20 md:py-28">
         <Reveal y={24} duration={0.65} className="max-w-[760px]">
-          <p className="folio text-gold mb-5">Get Started</p>
           <h2
             className="font-display font-bold text-paper leading-[1.06] text-balance mb-6"
             style={{ fontSize: "clamp(34px, 5vw, 60px)" }}
@@ -38,9 +37,7 @@ export default function CtaBanner() {
             <span className="italic font-medium">your classroom.</span>
           </h2>
           <p className="text-paper/85 text-[17px] leading-[1.7] mb-10 max-w-[560px]">
-            Book a 30-minute walkthrough with your leadership or teaching team.
-            We set up your school admin account and guide your teachers through
-            their first live session.
+            A 30-minute walkthrough for your leadership or teaching team.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 max-w-[640px]">
@@ -76,18 +73,6 @@ export default function CtaBanner() {
             </a>
           </div>
 
-          {/* Grounded institutional assurances */}
-          <div className="flex items-center gap-x-8 gap-y-3 mt-12 flex-wrap border-t border-paper/20 pt-6">
-            {[
-              "Accra, Ghana",
-              "No Student Logins Required",
-              "Ghana Data Protection Compliant",
-            ].map((tag) => (
-              <span key={tag} className="folio text-paper/80">
-                {tag}
-              </span>
-            ))}
-          </div>
         </Reveal>
       </div>
     </section>

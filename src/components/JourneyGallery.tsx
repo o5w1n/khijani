@@ -243,26 +243,21 @@ export default function JourneyGallery() {
   }
 
   return (
-    <section id="journey" className="bg-paper py-20 md:py-28">
+    <section id="pilots" className="bg-paper py-20 md:py-28">
       <div className="max-w-[1280px] mx-auto px-6 md:px-10">
-        {/* Section header */}
-        <Reveal
-          margin="-60px"
-          className="flex flex-wrap items-end justify-between gap-6 pb-6 hairline-b mb-12"
-        >
-          <div>
-            <p className="folio text-green mb-3">In the Classroom</p>
-            <h2
-              className="font-display font-bold text-ink leading-[1.06] max-w-3xl text-balance"
-              style={{ fontSize: "clamp(32px, 4.5vw, 52px)" }}
-            >
-              Photos from our Accra pilots and{" "}
-              <span className="italic font-medium">national showcase.</span>
-            </h2>
-          </div>
-          <span className="folio text-ink-faint shrink-0 pb-1">
-            Accra, Ghana — 2026
-          </span>
+        <Reveal margin="-60px" className="pb-6 hairline-b mb-12">
+          <p className="folio text-green mb-3">From Accra classrooms</p>
+          <h2
+            className="font-display font-bold text-ink leading-[1.06] max-w-3xl text-balance mb-5"
+            style={{ fontSize: "clamp(32px, 4.5vw, 52px)" }}
+          >
+            Tested with real <span className="italic font-medium">students.</span>
+          </h2>
+          <p className="text-ink-soft text-[17px] leading-[1.65] max-w-[62ch]">
+            Two school pilots in Accra, including Wonder Heights International School, and the
+            national stage at Hult Prize Ghana 2026. A full lesson fit in one period, and students
+            often changed their minds after hearing the other side.
+          </p>
         </Reveal>
 
         {/* Steady GPU-friendly 3-column editorial gallery */}
@@ -272,7 +267,7 @@ export default function JourneyGallery() {
               key={ch.num}
               type="button"
               onClick={(e) => openDialog(i, e.currentTarget)}
-              className="btn-press group relative w-full h-[380px] md:h-[440px] overflow-hidden text-left bg-ink border border-rule"
+              className="btn-press group relative w-full h-[380px] md:h-[440px] overflow-hidden text-left bg-ink border border-rule-control"
               aria-label={`View photos from ${ch.title} (${ch.period})`}
             >
               <Image

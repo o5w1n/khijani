@@ -17,10 +17,9 @@ const footerLinks: Record<string, { label: string; href: string; external?: bool
     { label: "Enter your class code", href: STUDENT_APP_URL, external: true },
   ],
   Resources: [
-    { label: "Sample Briefs", href: "/#conundrums" },
-    { label: "Pilot Results", href: "/#pilots" },
-    { label: "In the Classroom", href: "/#journey" },
-    { label: "FAQ", href: "/#faq" },
+    { label: "Conundrums", href: "/#conundrums" },
+    { label: "Pilots", href: "/#pilots" },
+    { label: "Questions", href: "/#faq" },
   ],
   Legal: [
     { label: "Privacy Policy", href: "/privacy" },
@@ -38,7 +37,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10 pb-14 hairline-b">
           {/* Colophon + direct contact */}
           <div className="sm:col-span-2 md:col-span-1 space-y-5">
-            <Link href="/" className="inline-flex items-center">
+            <Link href="/" className="inline-flex min-h-[40px] items-center">
               <BrandMark />
             </Link>
             <p className="text-[16px] text-ink-soft leading-[1.65] max-w-[260px]">
@@ -49,7 +48,7 @@ export default function Footer() {
               <p>
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="inline-flex min-h-[36px] items-center text-green font-medium underline underline-offset-4 decoration-green/40 hover:text-terra-ink hover:decoration-terra-ink"
+                  className="inline-flex min-h-[40px] items-center text-green font-medium underline underline-offset-4 decoration-green/40 hover:text-terra-ink hover:decoration-terra-ink"
                 >
                   {CONTACT_EMAIL}
                 </a>
@@ -59,7 +58,7 @@ export default function Footer() {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[36px] items-center text-ink-soft hover:text-terra-ink"
+                  className="inline-flex min-h-[40px] items-center text-ink-soft hover:text-terra-ink"
                 >
                   WhatsApp: {WHATSAPP_NUMBER}
                 </a>

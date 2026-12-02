@@ -8,10 +8,9 @@ import { PORTAL_LOGIN_URL, STUDENT_APP_URL } from "@/lib/site";
 
 const navLinks = [
   { label: "How It Works", href: "/#how-it-works", sectionId: "how-it-works" },
-  { label: "Sample Briefs", href: "/#conundrums", sectionId: "conundrums" },
-  { label: "Pilot Results", href: "/#pilots", sectionId: "pilots" },
+  { label: "Conundrums", href: "/#conundrums", sectionId: "conundrums" },
+  { label: "Pilots", href: "/#pilots", sectionId: "pilots" },
   { label: "For Schools", href: "/#for-schools", sectionId: "for-schools" },
-  { label: "FAQ", href: "/#faq", sectionId: "faq" },
 ];
 
 const NAV_LINK_CLS =
