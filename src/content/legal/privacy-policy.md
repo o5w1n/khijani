@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated: 15th June, 2026** · Version 1.0
+**Last updated: 2 December 2026** · Version 1.1
 
 This Privacy Policy explains how **KHIJANI COGNITIVE SYSTEMS LIMITED** ("Khijani", "we", "us",
 "our") collects, uses, shares, and protects personal data across the Khijani
@@ -13,8 +13,9 @@ data protection laws of the other African countries in which participating schoo
 operate.
 
 > **If you are a parent or guardian of a student:** please also read our short,
-> plain-language [Student & Parent Privacy Notice](student-parent-privacy-notice.md),
-> which describes exactly what we collect about students and your rights.
+> plain-language **Student & Parent Privacy Notice** (ask your school for a copy, or
+> email us at khijaniafricaa@gmail.com), which describes exactly what we collect about students and
+> your rights.
 
 ---
 
@@ -22,12 +23,9 @@ operate.
 
 | | |
 |---|---|
-| Legal entity | [LEGAL ENTITY NAME] ([ENTITY TYPE]) |
-| Registration | [COMPANY REG. NO.] |
-| Registered office | [REGISTERED ADDRESS] |
-| Data Protection Commission registration | [DPC REGISTRATION NO.] |
-| Privacy contact | [PRIVACY EMAIL] |
-| Data protection point of contact | [DPO NAME / EMAIL] |
+| Legal entity | KHIJANI COGNITIVE SYSTEMS LIMITED (a limited liability company incorporated in Ghana) |
+| Registration | Company no. CS089690426 (Office of the Registrar of Companies, Ghana) |
+| Privacy contact | khijaniafricaa@gmail.com |
 
 **Our role depends on whose data it is:**
 
@@ -43,7 +41,7 @@ controller, that school's own privacy notice also applies to its students.
 
 ## 2. Whose data we process
 
-- **Website visitors** — anyone who visits [WEBSITE URL].
+- **Website visitors** — anyone who visits https://www.khijani.africa.
 - **School contacts and prospective customers** — people who enquire about or
   purchase Khijani for a school.
 - **Teachers and administrators** — staff who hold portal accounts.
@@ -58,7 +56,7 @@ controller, that school's own privacy notice also applies to its students.
   school, message).
 - Technical and usage data: IP address, browser/device type, pages viewed,
   referring page, and similar analytics data collected via cookies and similar
-  technologies (see our [Cookie Policy](cookie-policy.md)).
+  technologies (see our [Cookie Policy](/cookies)).
 
 ### 3.2 Teachers and administrators
 
@@ -175,7 +173,7 @@ Subject to applicable law, you have the right to:
   controller and can action most requests directly. The school may pass the request
   to us as its processor.
 - **Teachers, admins, website visitors, school contacts:** contact us at
-  **[PRIVACY EMAIL]**. We will respond within the timeframe required by law.
+  **khijaniafricaa@gmail.com**. We will respond within the timeframe required by law.
 
 You also have the right to lodge a complaint with the **Data Protection Commission
 of Ghana** (or the relevant authority in your country).
@@ -186,15 +184,14 @@ Khijani is designed for use by students within a school setting. Students are
 enrolled by their school, and we process their data only as the school's processor.
 **The school is responsible for establishing the appropriate consent basis,
 including obtaining parental or guardian consent where required.** We provide the
-[Student & Parent Privacy Notice](student-parent-privacy-notice.md) for schools to
-share with parents. We do not knowingly allow children to create accounts directly
+**Student & Parent Privacy Notice** for schools to share with parents. We do not knowingly allow children to create accounts directly
 or provide personal data to us outside the school-enrolled context.
 
 ## 11. Cookies and similar technologies
 
 Our marketing website and portal use cookies and similar technologies. The student
 app uses only what is strictly necessary to function. See our
-[Cookie Policy](cookie-policy.md) for details and choices.
+[Cookie Policy](/cookies) for details and choices.
 
 ## 12. Changes to this Policy
 
@@ -206,13 +203,12 @@ relevant school contacts.
 
 Questions about this Policy or our data practices:
 
-- Email: **[PRIVACY EMAIL]**
-- Data protection point of contact: **[DPO NAME / EMAIL]**
-- Post: [LEGAL ENTITY NAME], [REGISTERED ADDRESS]
+- Email: **khijaniafricaa@gmail.com**
 - WhatsApp: +233 535 378 349
 
 ---
 
 ### Change log
 
-- **v1.0 — [EFFECTIVE DATE]:** Initial version.
+- **v1.0 — 15 June 2026:** Initial version.
+- **v1.1 — 2 December 2026:** Added company registration details and the privacy contact email.

@@ -1,18 +1,17 @@
 # Website Terms of Use
 
-**Last updated: 15th June, 2026** · Version 1.0
+**Last updated: 2 December 2026** · Version 1.1
 
 These Terms of Use ("Terms") govern your access to and use of the Khijani marketing
-website at **[WEBSITE URL]** and any related public pages (the "Website"), operated
-by **KHIJANI COGNITIVE SYSTEMS** ("Khijani", "we", "us", "our").
+website at **https://www.khijani.africa** and any related public pages (the "Website"), operated
+by **KHIJANI COGNITIVE SYSTEMS LIMITED**, company no. CS089690426 ("Khijani", "we", "us", "our").
 
 By accessing or using the Website, you agree to these Terms. If you do not agree,
 please do not use the Website.
 
 > These Terms cover the **public website only**. Use of the teacher/admin portal and
-> the student app is governed by the
-> [School Subscription Agreement](school-subscription-agreement.md) and the
-> [Acceptable Use Policy](acceptable-use-policy.md).
+> the student app is governed by the **School Subscription Agreement** and the
+> **Acceptable Use Policy**, which we provide to each school.
 
 ---
 
@@ -38,7 +37,7 @@ You agree to use the Website lawfully and not to:
 ## 3. Enquiries and communications
 
 When you contact us via a form or WhatsApp link, you provide information that we
-handle in line with our [Privacy Policy](privacy-policy.md). Please do not send us
+handle in line with our [Privacy Policy](/privacy). Please do not send us
 confidential or sensitive personal information through these channels.
 
 ## 4. Intellectual property
@@ -64,7 +63,7 @@ permitted by law, we make no warranties of any kind regarding the Website, inclu
 that it will be accurate, complete, uninterrupted, error-free, or secure. Marketing
 content (including descriptions of features, pricing tiers, and the Khijani Index)
 is for general information and does not form part of any contract unless expressly
-incorporated into the [School Subscription Agreement](school-subscription-agreement.md).
+incorporated into the **School Subscription Agreement**.
 
 ## 7. Limitation of liability
 
@@ -87,6 +86,5 @@ any mandatory rights you have under local law.
 
 ## 10. Contact
 
-- Email: **[CONTACT EMAIL]**
+- Email: **khijaniafricaa@gmail.com**
 - WhatsApp: +233 535 378 349
-- Post: KHIJANI COGNITIVE SYSTEMS LIMITED, [REGISTERED ADDRESS]

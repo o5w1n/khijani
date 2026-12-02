@@ -5,9 +5,9 @@ import { SITE_URL } from "@/lib/site";
 const LAST_MODIFIED = {
   home: "2026-11-21",
   demo: "2026-11-21",
-  privacy: "2026-06-24",
-  terms: "2026-06-15",
-  cookies: "2026-06-15",
+  privacy: "2026-12-02",
+  terms: "2026-12-02",
+  cookies: "2026-12-02",
 } as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
