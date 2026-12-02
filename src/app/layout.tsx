@@ -78,15 +78,13 @@ export const metadata: Metadata = {
     url: "/",
     locale: "en_GB",
     title: SITE_TITLE,
-    description:
-      "Train your mind. Shape your world. Live classroom conundrums that build measurable critical thinking skills.",
+    description: SITE_DESCRIPTION,
     siteName: SITE_NAME,
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
-    description:
-      "Train your mind. Shape your world. Live classroom conundrums that build measurable critical thinking skills.",
+    description: SITE_DESCRIPTION,
   },
 };
 

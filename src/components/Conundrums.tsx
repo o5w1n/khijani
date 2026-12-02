@@ -5,6 +5,7 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Reveal } from "@/components/Reveal";
 
 type Level = "Beginner" | "Medium" | "Advanced";
+type FilterLevel = "All" | Level;
 
 interface Conundrum {
   num: string;
@@ -12,6 +13,11 @@ interface Conundrum {
   domain: string;
   level: Level;
   teaser: string;
+  stakeholders: string[];
+  samplePerspective: {
+    speaker: string;
+    argument: string;
+  };
 }
 
 const conundrums: Conundrum[] = [
@@ -21,23 +27,41 @@ const conundrums: Conundrum[] = [
     domain: "Climate & Food Security",
     level: "Beginner",
     teaser:
-      "A dam upstream is saving one region from drought, but draining the farmland of three others. Who decides who gets water?",
+      "A dam upstream is saving one region from drought, while draining the farmland of three others. Who decides how the water is shared?",
+    stakeholders: ["Upstream Hydro Authority", "Downstream Farmers", "Water Ministry"],
+    samplePerspective: {
+      speaker: "Downstream Farmers Association",
+      argument:
+        "We support electricity for clinics upstream, but cutting river flow below 40% during dry season wipes out three harvests. A fixed release schedule protects both power and food.",
+    },
   },
   {
     num: "02",
     title: "The Lights We Share",
-    domain: "Energy Poverty",
+    domain: "Energy Access",
     level: "Beginner",
     teaser:
-      "A solar grid powers a village, but only covers 60 homes. The community must choose who stays in the dark.",
+      "A solar microgrid powers a town, yet capacity only covers 60 buildings. The community committee must decide which clinics, schools, and homes connect first.",
+    stakeholders: ["Clinic Matron", "Market Traders", "Village Committee"],
+    samplePerspective: {
+      speaker: "District Clinic Matron",
+      argument:
+        "Vaccines spoil within six hours if our cold storage loses power. Connecting the clinic and junior high school first protects the whole town, even if households wait for phase two.",
+    },
   },
   {
     num: "03",
     title: "The Scholarship or the Job",
-    domain: "Youth Unemployment",
+    domain: "Youth & Opportunity",
     level: "Medium",
     teaser:
-      "A student earns a full scholarship abroad. Her family needs her income now. Her country needs her skills later. What does she owe, and to whom?",
+      "A student wins a full university scholarship abroad. Her family relies on her income now, while her home district needs trained engineers later.",
+    stakeholders: ["Graduating Student", "Parents", "Local Employer"],
+    samplePerspective: {
+      speaker: "Parents",
+      argument:
+        "Two younger siblings start senior high next term and fees are due now. Four years away without steady wages creates real hardship at home unless a bursary bridges the gap.",
+    },
   },
   {
     num: "04",
@@ -45,15 +69,27 @@ const conundrums: Conundrum[] = [
     domain: "Natural Resources",
     level: "Medium",
     teaser:
-      "A lithium deposit sits under ancestral farmland. The mine means jobs and foreign investment. It also means evictions and environmental risk.",
+      "A lithium deposit sits beneath ancestral farmland. The mine promises jobs and local roads alongside land displacement and water-table risks.",
+    stakeholders: ["Traditional Council", "Mining Consortium", "Youth Representatives"],
+    samplePerspective: {
+      speaker: "Youth Representatives",
+      argument:
+        "Local unemployment is above 35%, so rejecting investment outright costs our generation jobs. However, approval must require independent water testing and binding skills training.",
+    },
   },
   {
     num: "05",
     title: "The Debt That Built Our Roads",
-    domain: "Sovereign Debt",
+    domain: "Public Finance",
     level: "Advanced",
     teaser:
-      "A government took a $2B infrastructure loan. Repayments now crowd out healthcare and education. Was the deal worth signing?",
+      "A national government took a $2B infrastructure loan to connect rural markets. Debt repayments now squeeze school and hospital budgets.",
+    stakeholders: ["Finance Ministry", "Teachers Union", "External Lender"],
+    samplePerspective: {
+      speaker: "Teachers Union",
+      argument:
+        "Better highways lowered crop transport losses, yet textbook budgets have been frozen for two years to service interest. Renegotiating repayment terms is urgent for classrooms.",
+    },
   },
   {
     num: "06",
@@ -61,11 +97,17 @@ const conundrums: Conundrum[] = [
     domain: "Technology & Sovereignty",
     level: "Advanced",
     teaser:
-      "A foreign tech company offers free AI-powered crop forecasting, in exchange for exclusive rights to all agricultural data generated.",
+      "A foreign agri-tech firm offers satellite crop forecasting at zero upfront fee in exchange for exclusive ownership of all local farm yield data.",
+    stakeholders: ["Smallholder Co-op", "Agri-Tech Firm", "Data Protection Regulator"],
+    samplePerspective: {
+      speaker: "Data Protection Regulator",
+      argument:
+        "Farmers benefit from early rainfall alerts, but exclusive foreign ownership of soil and yield records gives one private buyer pricing power over local harvests.",
+    },
   },
 ];
 
-const levels: Level[] = ["Beginner", "Medium", "Advanced"];
+const filters: FilterLevel[] = ["All", "Beginner", "Medium", "Advanced"];
 
 const levelColor: Record<Level, string> = {
   Beginner: "text-green",
@@ -75,220 +117,227 @@ const levelColor: Record<Level, string> = {
 
 const EASE: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
-/* Redaction bars stand in for the title of briefs outside the active level */
-function RedactedTitle({ seed }: { seed: number }) {
-  const widths = [
-    ["62%", "28%"],
-    ["48%", "40%"],
-    ["70%", "20%"],
-  ][seed % 3];
-  return (
-    <span className="flex items-center gap-3" aria-hidden="true">
-      {widths.map((w, i) => (
-        <span
-          key={i}
-          className="inline-block h-[0.72em] bg-ink/85"
-          style={{ width: w, fontSize: "clamp(21px, 2.6vw, 30px)" }}
-        />
-      ))}
-    </span>
-  );
-}
-
 export default function Conundrums() {
-  const [activeLevel, setActiveLevel] = useState<Level>("Beginner");
-  const [activeIdx, setActiveIdx] = useState<number | null>(null);
+  const [activeFilter, setActiveFilter] = useState<FilterLevel>("All");
+  const [activeNum, setActiveNum] = useState<string | null>("01");
+  const [openSampleNum, setOpenSampleNum] = useState<string | null>(null);
   const reduced = useReducedMotion();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const selectLevel = (lvl: Level) => {
-    setActiveLevel(lvl);
-    setActiveIdx(null);
+  const visibleBriefs =
+    activeFilter === "All"
+      ? conundrums
+      : conundrums.filter((c) => c.level === activeFilter);
+
+  const selectFilter = (lvl: FilterLevel) => {
+    setActiveFilter(lvl);
+    const matching = lvl === "All" ? conundrums : conundrums.filter((c) => c.level === lvl);
+    if (matching.length > 0 && !matching.some((c) => c.num === activeNum)) {
+      setActiveNum(matching[0].num);
+    }
   };
 
   function handleTabKeyDown(e: React.KeyboardEvent, idx: number) {
     let nextIdx: number | null = null;
     if (e.key === "ArrowDown" || e.key === "ArrowRight") {
-      nextIdx = (idx + 1) % levels.length;
+      nextIdx = (idx + 1) % filters.length;
     } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
-      nextIdx = (idx - 1 + levels.length) % levels.length;
+      nextIdx = (idx - 1 + filters.length) % filters.length;
     } else if (e.key === "Home") {
       nextIdx = 0;
     } else if (e.key === "End") {
-      nextIdx = levels.length - 1;
+      nextIdx = filters.length - 1;
     }
     if (nextIdx !== null) {
       e.preventDefault();
-      selectLevel(levels[nextIdx]);
+      selectFilter(filters[nextIdx]);
       tabRefs.current[nextIdx]?.focus();
     }
   }
 
   return (
-    <section id="conundrums" className="bg-paper-deep py-24 md:py-32">
+    <section id="conundrums" className="bg-paper-deep py-20 md:py-28">
       <div className="max-w-[1280px] mx-auto px-6 md:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20">
-          {/* Left — editorial sidebar, sticky on desktop */}
-          <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          {/* Left: sticky filter sidebar */}
+          <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
             <Reveal margin="-60px">
-              <p className="folio text-green mb-5">§ 2 — The Briefs</p>
+              <p className="folio text-green mb-4">Sample Briefs</p>
               <h2
-                className="font-display font-bold text-ink leading-[1.05] text-balance mb-7"
+                className="font-display font-bold text-ink leading-[1.06] text-balance mb-6"
                 style={{ fontSize: "clamp(32px, 4vw, 48px)" }}
               >
-                Real problems.{" "}
-                <span className="italic font-medium">Real stakes.</span>
+                Real African dilemmas your students can{" "}
+                <span className="italic font-medium">debate in class.</span>
               </h2>
-              <div className="kente-rule w-16 mb-7" aria-hidden="true" />
-              <p className="text-ink-soft text-[16px] leading-[1.7] mb-10 max-w-[380px]">
-                Each conundrum is grounded in documented African realities —
-                water rights, energy access, resource extraction, and debt
-                deals. Alongside the briefs, students play{" "}
-                <strong className="font-semibold text-ink">Cascade Games</strong>{" "}
-                to see how choices ripple over time.
+              <div className="kente-rule w-16 mb-6" aria-hidden="true" />
+              <p className="text-ink-soft text-[16px] leading-[1.7] mb-8 max-w-[380px]">
+                Every brief is built around documented regional issues — water
+                rights, energy access, natural resources, and public debt —
+                supporting Ghana Standards-Based, IGCSE Global Perspectives, and
+                IB Humanities lessons.
               </p>
 
-              {/* Level toggles */}
-              <div className="hairline-t" role="tablist" aria-label="Brief difficulty level">
-                {levels.map((lvl, idx) => {
-                  const isActive = activeLevel === lvl;
+              {/* Accessible level tabs */}
+              <div className="hairline-t" role="tablist" aria-label="Filter sample briefs by difficulty">
+                {filters.map((lvl, idx) => {
+                  const isActive = activeFilter === lvl;
+                  const count =
+                    lvl === "All"
+                      ? conundrums.length
+                      : conundrums.filter((c) => c.level === lvl).length;
                   return (
                     <button
                       key={lvl}
                       ref={(el) => {
                         tabRefs.current[idx] = el;
                       }}
+                      id={`brief-tab-${lvl}`}
                       type="button"
                       role="tab"
                       aria-selected={isActive}
+                      aria-controls="conundrums-panel"
                       tabIndex={isActive ? 0 : -1}
-                      onClick={() => selectLevel(lvl)}
+                      onClick={() => selectFilter(lvl)}
                       onKeyDown={(e) => handleTabKeyDown(e, idx)}
                       className="group w-full flex min-h-[44px] items-center justify-between py-3 hairline-b text-left"
                     >
                       <span
-                        className={`font-mono text-[14px] font-semibold uppercase tracking-[0.12em] transition-colors duration-200 ${
+                        className={`font-mono text-[14px] font-semibold uppercase tracking-[0.1em] transition-colors duration-200 ${
                           isActive
-                            ? levelColor[lvl]
+                            ? lvl === "All"
+                              ? "text-ink"
+                              : levelColor[lvl]
                             : "text-ink-faint group-hover:text-ink"
                         }`}
                       >
-                        {lvl}
+                        {lvl} ({count})
                       </span>
-                      <span
-                        className={`font-display text-[15px] italic transition-opacity duration-200 ${
-                          isActive
-                            ? "text-ink opacity-100"
-                            : "invisible opacity-0 text-ink-soft group-hover:visible group-hover:opacity-100"
-                        }`}
-                      >
-                        {isActive ? "— in view" : "view"}
+                      <span className="font-display text-[15px] italic text-ink-soft">
+                        {isActive ? "Selected" : "Show"}
                       </span>
                     </button>
                   );
                 })}
               </div>
-              <p className="folio text-ink-faint mt-7">
-                Full briefs &amp; Cascade Games open in the classroom edition.
+              <p className="folio text-ink-faint mt-6">
+                Full briefs and Cascade Games open inside the classroom edition.
               </p>
             </Reveal>
           </div>
 
-          {/* Right — table-of-contents list */}
-          <div className="lg:col-span-8 hairline-t">
-            {conundrums.map((c, i) => {
-              const inLevel = c.level === activeLevel;
-              const isOpen = inLevel && activeIdx === i;
+          {/* Right: open brief list */}
+          <div
+            id="conundrums-panel"
+            role="tabpanel"
+            aria-labelledby={`brief-tab-${activeFilter}`}
+            className="lg:col-span-8 hairline-t"
+          >
+            {visibleBriefs.map((c) => {
+              const isOpen = activeNum === c.num;
+              const isSampleOpen = openSampleNum === c.num;
+              const panelId = `conundrum-detail-${c.num}`;
               return (
-                <Reveal
-                  key={c.num}
-                  y={20}
-                  duration={0.55}
-                  delay={i * 0.06}
-                  margin="-30px"
-                  className="hairline-b"
-                >
-                  <button
-                    type="button"
-                    onClick={() =>
-                      inLevel
-                        ? setActiveIdx(isOpen ? null : i)
-                        : selectLevel(c.level)
-                    }
-                    aria-expanded={inLevel ? isOpen : undefined}
-                    aria-label={
-                      inLevel
-                        ? undefined
-                        : `Redacted ${c.level} brief — switch to ${c.level} level`
-                    }
-                    className="group w-full min-h-[48px] text-left grid grid-cols-[auto_1fr_auto] items-baseline gap-x-5 md:gap-x-8 py-7"
-                  >
-                    <span
-                      className={`font-display font-light text-[34px] md:text-[44px] leading-none transition-colors duration-300 text-ink-faint ${
-                        inLevel ? "group-hover:text-terra-ink" : ""
-                      }`}
+                <div key={c.num} className="hairline-b">
+                  <h3>
+                    <button
+                      type="button"
+                      onClick={() => setActiveNum(isOpen ? null : c.num)}
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      className="group w-full min-h-[48px] text-left grid grid-cols-[auto_1fr_auto] items-baseline gap-x-5 md:gap-x-8 py-6"
                     >
-                      {c.num}
-                    </span>
-                    <span>
-                      {inLevel ? (
+                      <span className="font-display font-light text-[32px] md:text-[42px] leading-none text-ink-faint group-hover:text-terra-ink transition-colors duration-200">
+                        {c.num}
+                      </span>
+                      <span>
                         <span
-                          className={`block font-display font-semibold text-ink leading-[1.15] transition-all duration-200 group-hover:italic ${
-                            isOpen ? "italic text-green" : ""
+                          className={`block font-display font-semibold leading-[1.15] transition-colors duration-200 ${
+                            isOpen ? "text-green" : "text-ink group-hover:text-green"
                           }`}
-                          style={{ fontSize: "clamp(21px, 2.6vw, 30px)" }}
+                          style={{ fontSize: "clamp(21px, 2.5vw, 29px)" }}
                         >
                           {c.title}
                         </span>
-                      ) : (
-                        <RedactedTitle seed={i} />
-                      )}
-                      <span className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                        {inLevel && (
+                        <span className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
                           <span className="folio text-ink-faint">{c.domain}</span>
-                        )}
-                        <span
-                          className={`folio ${
-                            inLevel ? levelColor[c.level] : "text-ink-faint"
-                          }`}
-                        >
-                          {c.level}
-                        </span>
-                        {!inLevel && (
-                          <span className="text-[14px] text-ink-faint italic">
-                            classified — select level to reveal
+                          <span className={`folio ${levelColor[c.level]}`}>
+                            {c.level}
                           </span>
-                        )}
+                        </span>
                       </span>
-                    </span>
-                    <span
-                      className={`font-display text-2xl leading-none transition-transform duration-300 ${
-                        isOpen
-                          ? "rotate-45 text-green"
-                          : "text-ink-soft group-hover:text-ink"
-                      }`}
-                      aria-hidden="true"
-                    >
-                      +
-                    </span>
-                  </button>
+                      <span
+                        className={`font-display text-2xl leading-none transition-transform duration-300 ${
+                          isOpen
+                            ? "rotate-45 text-green"
+                            : "text-ink-soft group-hover:text-ink"
+                        }`}
+                        aria-hidden="true"
+                      >
+                        +
+                      </span>
+                    </button>
+                  </h3>
 
                   <AnimatePresence initial={false}>
                     {isOpen && (
                       <motion.div
+                        id={panelId}
                         initial={reduced ? false : { height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={reduced ? undefined : { height: 0, opacity: 0 }}
-                        transition={{ duration: 0.35, ease: EASE }}
+                        transition={{ duration: 0.3, ease: EASE }}
                         className="overflow-hidden"
                       >
-                        <p className="dropcap text-ink-soft text-[16px] leading-[1.7] max-w-[580px] pb-8 pl-0 sm:pl-[58px] md:pl-[76px]">
-                          {c.teaser}
-                        </p>
+                        <div className="pb-7 pl-0 sm:pl-[56px] md:pl-[74px] space-y-4 max-w-[640px]">
+                          <p className="text-ink-soft text-[16px] leading-[1.7]">
+                            {c.teaser}
+                          </p>
+
+                          <div className="space-y-2">
+                            <p className="folio text-ink-faint">Stakeholders in the lesson</p>
+                            <div className="flex flex-wrap gap-2">
+                              {c.stakeholders.map((st) => (
+                                <span
+                                  key={st}
+                                  className="px-3 py-1.5 border border-rule bg-paper font-mono text-[12px] font-semibold text-ink"
+                                >
+                                  {st}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setOpenSampleNum(isSampleOpen ? null : c.num)
+                              }
+                              aria-expanded={isSampleOpen}
+                              className="btn-press inline-flex min-h-[40px] items-center gap-2 text-[14px] font-semibold text-green underline underline-offset-4 decoration-green/50 hover:text-terra-ink hover:decoration-terra-ink"
+                            >
+                              {isSampleOpen
+                                ? "Hide sample stakeholder view"
+                                : "Read a sample stakeholder view →"}
+                            </button>
+
+                            {isSampleOpen && (
+                              <div className="mt-3 p-4 border border-green/40 bg-paper space-y-1.5">
+                                <p className="folio text-green">
+                                  {c.samplePerspective.speaker}
+                                </p>
+                                <p className="text-[15px] text-ink-soft leading-[1.65]">
+                                  &ldquo;{c.samplePerspective.argument}&rdquo;
+                                </p>
+                              </div>
+                            )}
+                          </div>
+                        </div>
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </Reveal>
+                </div>
               );
             })}
           </div>

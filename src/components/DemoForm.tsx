@@ -1,6 +1,8 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { DEMO_ROLES, demoRequestSchema } from "@/lib/demo-request";
 import { CONTACT_EMAIL } from "@/lib/site";
 
@@ -47,7 +49,7 @@ function Field({
       <label htmlFor={id} className={LABEL}>
         {label}
         {optional && (
-          <span className="font-sans text-[14px] text-ink-faint normal-case tracking-normal font-normal">
+          <span className="font-body text-[14px] text-ink-faint normal-case tracking-normal font-normal">
             {" "}
             (optional)
           </span>
@@ -64,9 +66,31 @@ function Field({
 }
 
 export default function DemoForm() {
+  const searchParams = useSearchParams();
+  const scopeParam = searchParams.get("scope");
+  const scopeLabel =
+    scopeParam === "one-class"
+      ? "One-Class Pilot"
+      : scopeParam === "whole-school"
+        ? "Whole-School Rollout"
+        : null;
+
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const [messageText, setMessageText] = useState<string>("");
   const formRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    if (scopeParam === "one-class") {
+      setMessageText((prev) =>
+        prev ? prev : "Interested in starting a one-class pilot this term."
+      );
+    } else if (scopeParam === "whole-school") {
+      setMessageText((prev) =>
+        prev ? prev : "Interested in a whole-school rollout across departments."
+      );
+    }
+  }, [scopeParam]);
 
   function clearFieldError(name: keyof FieldErrors) {
     setFieldErrors((prev) => {
@@ -165,6 +189,12 @@ export default function DemoForm() {
       className="border border-rule bg-paper p-6 md:p-10 space-y-6"
       noValidate
     >
+      {scopeLabel && (
+        <div className="border-l-2 border-green bg-paper-deep px-4 py-3 flex flex-wrap items-baseline justify-between gap-2">
+          <span className="folio text-green">Selected Walkthrough Focus</span>
+          <span className="text-[15px] font-semibold text-ink">{scopeLabel}</span>
+        </div>
+      )}
       <div className="grid sm:grid-cols-2 gap-6">
         <Field id="full_name" label="Full name" error={fieldErrors.full_name}>
           <input
@@ -265,9 +295,13 @@ export default function DemoForm() {
           name="message"
           rows={4}
           maxLength={1000}
+          value={messageText}
           aria-invalid={Boolean(fieldErrors.message)}
           aria-describedby={fieldErrors.message ? "message-error" : undefined}
-          onChange={() => clearFieldError("message")}
+          onChange={(e) => {
+            setMessageText(e.target.value);
+            clearFieldError("message");
+          }}
           className={fieldClass(Boolean(fieldErrors.message))}
           placeholder="Class sizes, subjects, when you'd like to start…"
         />
@@ -288,7 +322,7 @@ export default function DemoForm() {
       <button
         type="submit"
         disabled={sending}
-        className="group w-full min-h-[48px] flex items-center justify-between px-6 py-4 bg-green text-paper transition-colors duration-200 hover:bg-green-deep disabled:opacity-60"
+        className="btn-press group w-full min-h-[48px] flex items-center justify-between px-6 py-4 bg-green text-paper hover:bg-green-deep disabled:opacity-60"
       >
         <span className="font-mono text-[14px] font-semibold uppercase tracking-[0.1em]">
           {sending ? "Sending…" : "Request a demo"}
@@ -300,12 +334,12 @@ export default function DemoForm() {
 
       <p className="text-[14px] text-ink-faint leading-relaxed">
         We use these details only to arrange your demo. See our{" "}
-        <a
+        <Link
           href="/privacy"
           className="inline-flex min-h-[40px] items-center text-[14px] underline underline-offset-4 decoration-ink/40 hover:decoration-ink"
         >
           privacy policy
-        </a>
+        </Link>
         .
       </p>
     </form>
