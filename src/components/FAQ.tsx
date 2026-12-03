@@ -8,7 +8,7 @@ import { Reveal } from "@/components/Reveal";
 const faqs = [
   {
     q: "Which students is it for?",
-    a: "Upper primary to early senior high, roughly ages 9 to 16. Each conundrum is marked Beginner, Medium or Advanced.",
+    a: "Upper primary to senior high, ages 8 to 18. Each conundrum is marked Beginner, Medium or Advanced.",
   },
   {
     q: "What devices do we need?",
@@ -35,15 +35,15 @@ export default function FAQ() {
   const reduced = useReducedMotion();
 
   return (
-    <section id="faq" className="bg-paper-deep py-20 md:py-28">
-      <div className="max-w-[1280px] mx-auto px-6 md:px-10">
+    <section id="faq" className="bg-paper-deep py-24 md:py-28">
+      <div className="max-w-[1680px] mx-auto px-5 md:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Left sticky heading */}
           <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
             <Reveal>
               <p className="folio text-green mb-4">Questions</p>
               <h2
-                className="font-display font-bold text-ink leading-[1.06] text-balance mb-6"
+                className="font-display font-bold text-ink leading-[1.05] text-balance mb-6"
                 style={{ fontSize: "clamp(30px, 3.5vw, 44px)" }}
               >
                 Common questions from{" "}
@@ -79,8 +79,8 @@ export default function FAQ() {
                           Q.{String(i + 1).padStart(2, "0")}
                         </span>
                         <span
-                          className={`font-display font-semibold text-[19px] md:text-[21px] leading-snug transition-colors duration-200 ${
-                            isOpen ? "text-green" : "text-ink group-hover:text-green"
+                          className={`font-display font-semibold text-[19px] md:text-[21px] leading-snug transition-all duration-200 group-hover:italic ${
+                            isOpen ? "italic text-green" : "text-ink"
                           }`}
                         >
                           {item.q}

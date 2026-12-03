@@ -27,7 +27,7 @@ export default function CtaBanner() {
         />
       </div>
 
-      <div className="relative z-10 max-w-[1280px] mx-auto px-6 md:px-10 py-20 md:py-28">
+      <div className="relative z-10 max-w-[1680px] mx-auto px-5 md:px-8 lg:px-10 py-24 md:py-28">
         <Reveal y={24} duration={0.65} className="max-w-[760px]">
           <h2
             className="font-display font-bold text-paper leading-[1.06] text-balance mb-6"

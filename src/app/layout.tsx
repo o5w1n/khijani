@@ -50,6 +50,7 @@ const fraunces = Fraunces({
   variable: "--font-fraunces",
   display: "swap",
   axes: ["opsz"],
+  adjustFontFallback: false,
 });
 
 const newsreader = Newsreader({

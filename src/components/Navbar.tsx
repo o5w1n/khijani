@@ -4,17 +4,15 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import BrandMark from "@/components/BrandMark";
-import { PORTAL_LOGIN_URL, STUDENT_APP_URL } from "@/lib/site";
 
 const navLinks = [
   { label: "How It Works", href: "/#how-it-works", sectionId: "how-it-works" },
   { label: "Conundrums", href: "/#conundrums", sectionId: "conundrums" },
   { label: "Pilots", href: "/#pilots", sectionId: "pilots" },
-  { label: "For Schools", href: "/#for-schools", sectionId: "for-schools" },
 ];
 
 const NAV_LINK_CLS =
-  "font-mono text-[13px] xl:text-[14px] font-semibold uppercase tracking-[0.06em] inline-flex min-h-[40px] items-center border-b-2 transition-colors duration-200 whitespace-nowrap";
+  "font-mono text-[14px] font-semibold uppercase tracking-[0.06em] inline-flex min-h-[40px] items-center border-b-2 transition-colors duration-200 whitespace-nowrap";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -107,7 +105,7 @@ export default function Navbar() {
         }`}
       >
         <div className="kente-rule" aria-hidden="true" />
-        <div className="max-w-[1280px] mx-auto px-6 md:px-10 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-[1680px] mx-auto px-5 md:px-8 lg:px-10 h-16 flex items-center justify-between gap-4">
           <Link href="/" className="shrink-0 inline-flex min-h-[40px] items-center">
             <BrandMark size="sm" />
           </Link>
@@ -132,23 +130,11 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Audience CTAs */}
-          <div className="hidden lg:flex items-center gap-4 shrink-0">
-            <a
-              href={STUDENT_APP_URL}
-              className="font-mono text-[13px] xl:text-[14px] font-semibold uppercase tracking-[0.06em] inline-flex min-h-[40px] items-center text-green hover:text-terra-ink transition-colors duration-200 whitespace-nowrap"
-            >
-              Class code
-            </a>
-            <a
-              href={PORTAL_LOGIN_URL}
-              className="font-mono text-[13px] xl:text-[14px] font-semibold uppercase tracking-[0.06em] inline-flex min-h-[40px] items-center text-ink-soft hover:text-terra-ink transition-colors duration-200 whitespace-nowrap"
-            >
-              Teacher log in
-            </a>
+          {/* CTA */}
+          <div className="hidden lg:flex items-center shrink-0">
             <Link
               href="/demo"
-              className="btn-press inline-flex min-h-[40px] items-center px-4 border border-ink font-mono text-[13px] xl:text-[14px] font-semibold uppercase tracking-[0.06em] text-ink hover:bg-ink hover:text-paper whitespace-nowrap"
+              className="btn-press inline-flex min-h-[40px] items-center px-5 border border-ink font-mono text-[14px] font-semibold uppercase tracking-[0.06em] text-ink hover:bg-ink hover:text-paper whitespace-nowrap"
             >
               Request a demo
             </Link>
@@ -256,18 +242,6 @@ export default function Navbar() {
               transition={{ delay: 0.3, duration: 0.35 }}
               className="mt-auto pt-8 flex flex-col gap-3"
             >
-              <a
-                href={STUDENT_APP_URL}
-                className="btn-press flex min-h-[44px] w-full items-center justify-center border border-rule-control px-4 font-mono text-[14px] font-semibold uppercase tracking-[0.06em] text-green"
-              >
-                Enter your class code
-              </a>
-              <a
-                href={PORTAL_LOGIN_URL}
-                className="btn-press flex min-h-[44px] w-full items-center justify-center border border-ink px-4 font-mono text-[14px] font-semibold uppercase tracking-[0.06em] text-ink"
-              >
-                Teacher log in
-              </a>
               <Link
                 href="/demo"
                 onClick={() => setOpen(false)}
