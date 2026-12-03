@@ -1,80 +1,78 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { WHATSAPP_URL } from "@/lib/site";
 
 export default function CtaBanner() {
   return (
-    <section className="relative bg-green-deep overflow-hidden">
+    <section className="relative bg-green-deep overflow-x-clip">
       <div className="kente-rule" aria-hidden="true" />
       <div className="absolute inset-0 pointer-events-none bg-noise opacity-25" aria-hidden="true" />
 
-      {/* Footer image, cropped at the right edge */}
+      {/* Right-edge brand watermark spanning CTA into Footer */}
       <div
-        className="hidden sm:flex absolute inset-y-0 right-0 items-center pointer-events-none select-none overflow-hidden"
+        className="hidden sm:block absolute top-[-60px] right-[-140px] md:right-[-110px] z-[15] pointer-events-none select-none"
         aria-hidden="true"
       >
         <Image
           src="/images/footer-mark.png"
           alt=""
-          width={720}
-          height={720}
+          width={960}
+          height={960}
           quality={75}
-          sizes="40vw"
-          className="h-[120%] w-auto object-contain translate-x-1/4 opacity-20"
+          sizes="(max-width: 768px) 760px, 960px"
+          className="h-[720px] md:h-[920px] w-auto object-contain opacity-20"
         />
       </div>
 
-      <div className="relative z-10 max-w-[1280px] mx-auto px-6 md:px-10 py-24 md:py-32">
-        <Reveal y={28} duration={0.7} className="max-w-[760px]">
-          <p className="folio text-gold mb-6">The Final Word</p>
+      <div className="relative z-20 max-w-[1680px] mx-auto px-5 md:px-8 lg:px-10 py-24 md:py-28">
+        <Reveal y={24} duration={0.65} className="max-w-[760px]">
           <h2
-            className="font-display font-bold text-paper leading-[1.05] text-balance mb-7"
+            className="font-display font-bold text-paper leading-[1.06] text-balance mb-6"
             style={{ fontSize: "clamp(34px, 5.5vw, 64px)" }}
           >
-            Bring Khijani{" "}
-            <span className="italic font-medium">to your school.</span>
+            See how Khijani works in{" "}
+            <span className="italic font-medium">your classroom.</span>
           </h2>
-          <p className="text-paper/85 text-[17px] leading-[1.7] mb-12 max-w-[520px]">
-            Arrange a 30-minute walkthrough with your team. We set up your
-            school admin account and help your teachers run their first class
-            session.
+          <p className="text-paper/85 text-[17px] leading-[1.7] mb-10 max-w-[560px]">
+            A 30-minute walkthrough for your leadership or teaching team.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 max-w-[640px]">
-            <a
+            <Link
               href="/demo"
-              className="group flex min-h-[48px] flex-1 items-center justify-between gap-4 px-6 py-4 bg-paper text-ink transition-colors duration-200 hover:bg-gold"
+              className="btn-press group flex min-h-[48px] flex-1 items-center justify-between gap-4 px-6 py-4 bg-paper text-ink hover:bg-gold"
             >
-              <span className="font-mono text-[14px] font-semibold uppercase tracking-[0.1em]">
-                Request a Demo
+              <span className="font-mono text-[14px] font-semibold uppercase tracking-[0.08em]">
+                Book a School Walkthrough
               </span>
-              <span className="font-display text-lg leading-none transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">
+              <span
+                className="font-display text-lg leading-none transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              >
                 →
               </span>
-            </a>
+            </Link>
             <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="group flex min-h-[48px] flex-1 items-center justify-between gap-4 px-6 py-4 border border-paper/65 text-paper transition-colors duration-200 hover:border-paper hover:bg-paper/10"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-press group flex min-h-[48px] flex-1 items-center justify-between gap-4 px-6 py-4 border border-paper/65 text-paper hover:border-paper hover:bg-paper/10"
             >
-              <span className="font-mono text-[14px] font-semibold tracking-[0.04em]">
-                {CONTACT_EMAIL}
+              <span className="font-mono text-[14px] font-semibold uppercase tracking-[0.08em]">
+                Chat on WhatsApp
               </span>
-              <span className="font-display text-lg leading-none transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">
+              <span
+                className="font-display text-lg leading-none transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              >
                 →
               </span>
             </a>
           </div>
 
-          {/* Trust signals */}
-          <div className="flex items-center gap-6 mt-14 flex-wrap border-t border-paper/20 pt-6">
-            {["Accra, Ghana", "African Schools", "Hult Prize 2026"].map((tag) => (
-              <span key={tag} className="folio text-paper/75">
-                {tag}
-              </span>
-            ))}
-          </div>
         </Reveal>
       </div>
     </section>

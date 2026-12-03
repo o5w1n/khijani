@@ -1,25 +1,23 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { X, Menu } from "lucide-react";
-import { PORTAL_LOGIN_URL, STUDENT_APP_URL } from "@/lib/site";
+import BrandMark from "@/components/BrandMark";
 
 const navLinks = [
-  { label: "The Method", href: "/#how-it-works" },
-  { label: "The Briefs", href: "/#conundrums" },
-  { label: "Gallery", href: "/#journey" },
-  { label: "For Schools", href: "/#for-schools" },
-  { label: "Questions", href: "/#faq" },
+  { label: "How It Works", href: "/#how-it-works", sectionId: "how-it-works" },
+  { label: "Conundrums", href: "/#conundrums", sectionId: "conundrums" },
+  { label: "Our Journey", href: "/#pilots", sectionId: "pilots" },
 ];
 
 const NAV_LINK_CLS =
-  "font-mono text-[14px] font-semibold uppercase tracking-[0.06em] inline-flex min-h-[40px] items-center text-ink-soft hover:text-terra-ink transition-colors duration-200 whitespace-nowrap";
+  "font-mono text-[14px] font-semibold uppercase tracking-[0.06em] inline-flex min-h-[40px] items-center border-b-2 transition-colors duration-200 whitespace-nowrap";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("");
   const reduced = useReducedMotion();
   const openBtnRef = useRef<HTMLButtonElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
@@ -29,6 +27,30 @@ export default function Navbar() {
     const onScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const ids = navLinks.map((l) => l.sectionId);
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (!elements.length || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-25% 0px -60% 0px", threshold: 0.05 }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -83,40 +105,39 @@ export default function Navbar() {
         }`}
       >
         <div className="kente-rule" aria-hidden="true" />
-        <div className="max-w-[1280px] mx-auto px-6 md:px-10 h-16 flex items-center justify-between gap-4">
-          {/* Wordmark */}
-          <a href="/" className="shrink-0 inline-flex min-h-[40px] items-center">
-            <Image
-              src="/images/logo/on-green.png"
-              alt="Khijani Africa"
-              width={180}
-              height={100}
-              sizes="128px"
-              priority
-              className="h-10 w-auto"
-            />
-          </a>
+        <div className="max-w-[1680px] mx-auto px-5 md:px-8 lg:px-10 h-16 flex items-center justify-between gap-4">
+          <Link href="/" className="shrink-0 inline-flex min-h-[40px] items-center">
+            <BrandMark size="sm" />
+          </Link>
 
           {/* Desktop Nav */}
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6">
-            {navLinks.map((link) => (
-              <a key={link.href} href={link.href} className={NAV_LINK_CLS}>
-                {link.label}
-              </a>
-            ))}
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-5 xl:gap-6">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.sectionId;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`${NAV_LINK_CLS} ${
+                    isActive
+                      ? "border-green text-ink"
+                      : "border-transparent text-ink-soft hover:text-terra-ink"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* CTA */}
-          <div className="hidden lg:flex items-center gap-5 shrink-0">
-            <a href={PORTAL_LOGIN_URL} className={NAV_LINK_CLS}>
-              Log in
-            </a>
-            <a
+          <div className="hidden lg:flex items-center shrink-0">
+            <Link
               href="/demo"
-              className="inline-flex min-h-[40px] items-center px-5 border border-ink font-mono text-[14px] font-semibold uppercase tracking-[0.06em] text-ink transition-colors duration-200 hover:bg-ink hover:text-paper whitespace-nowrap"
+              className="btn-press inline-flex min-h-[40px] items-center px-5 border border-ink font-mono text-[14px] font-semibold uppercase tracking-[0.06em] text-ink hover:bg-ink hover:text-paper whitespace-nowrap"
             >
               Request a demo
-            </a>
+            </Link>
           </div>
 
           {/* Mobile hamburger */}
@@ -124,12 +145,25 @@ export default function Navbar() {
             ref={openBtnRef}
             type="button"
             onClick={() => setOpen(true)}
-            className="lg:hidden inline-flex h-11 w-11 items-center justify-center text-ink"
+            className="lg:hidden btn-press inline-flex h-11 w-11 items-center justify-center text-ink"
             aria-label="Open menu"
             aria-expanded={open}
             aria-controls="mobile-nav-drawer"
           >
-            <Menu className="w-6 h-6" aria-hidden="true" />
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="square"
+              aria-hidden="true"
+            >
+              <line x1="3" y1="7" x2="21" y2="7" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="17" x2="21" y2="17" />
+            </svg>
           </button>
         </div>
       </header>
@@ -151,73 +185,70 @@ export default function Navbar() {
           >
             <div className="kente-rule absolute top-0 left-0 right-0" aria-hidden="true" />
             <div className="flex items-center justify-between mb-10 mt-2">
-              <Image
-                src="/images/logo/on-green.png"
-                alt="Khijani Africa"
-                width={180}
-                height={100}
-                sizes="128px"
-                className="h-10 w-auto"
-              />
+              <BrandMark size="sm" />
               <button
                 ref={closeBtnRef}
                 type="button"
                 onClick={closeDrawer}
-                className="inline-flex h-11 w-11 items-center justify-center text-ink-soft hover:text-ink"
+                className="btn-press inline-flex h-11 w-11 items-center justify-center text-ink-soft hover:text-ink"
                 aria-label="Close menu"
               >
-                <X className="w-6 h-6" aria-hidden="true" />
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="square"
+                  aria-hidden="true"
+                >
+                  <line x1="5" y1="5" x2="19" y2="19" />
+                  <line x1="19" y1="5" x2="5" y2="19" />
+                </svg>
               </button>
             </div>
 
             <nav aria-label="Mobile navigation" className="flex flex-col">
               {navLinks.map((link, i) => (
-                <motion.a
+                <motion.div
                   key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
                   initial={reduced ? false : { opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
-                    delay: 0.05 + i * 0.07,
-                    duration: 0.4,
+                    delay: 0.04 + i * 0.06,
+                    duration: 0.35,
                     ease: [0.23, 1, 0.32, 1],
                   }}
-                  className="group flex items-baseline justify-between py-4 min-h-[48px] hairline-b"
+                  className="hairline-b"
                 >
-                  <span className="font-display text-3xl font-semibold text-ink group-hover:italic group-hover:text-terra-ink transition-colors duration-200">
-                    {link.label}
-                  </span>
-                  <span className="folio text-ink-faint">0{i + 1}</span>
-                </motion.a>
+                  <Link
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    className="group flex items-baseline justify-between py-4 min-h-[48px]"
+                  >
+                    <span className="font-display text-3xl font-semibold text-ink group-hover:italic group-hover:text-terra-ink transition-colors duration-200">
+                      {link.label}
+                    </span>
+                    <span className="folio text-ink-faint">0{i + 1}</span>
+                  </Link>
+                </motion.div>
               ))}
             </nav>
 
             <motion.div
               initial={reduced ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35, duration: 0.4 }}
+              transition={{ delay: 0.3, duration: 0.35 }}
               className="mt-auto pt-8 flex flex-col gap-3"
             >
-              <a
-                href={STUDENT_APP_URL}
-                className="flex min-h-[44px] w-full items-center justify-center border border-rule-control px-4 font-mono text-[14px] font-semibold uppercase tracking-[0.06em] text-green"
-              >
-                Enter your class code
-              </a>
-              <a
-                href={PORTAL_LOGIN_URL}
-                className="flex min-h-[44px] w-full items-center justify-center border border-ink px-4 font-mono text-[14px] font-semibold uppercase tracking-[0.06em] text-ink"
-              >
-                Log in
-              </a>
-              <a
+              <Link
                 href="/demo"
                 onClick={() => setOpen(false)}
-                className="flex min-h-[44px] w-full items-center justify-center bg-ink px-4 font-mono text-[14px] font-semibold uppercase tracking-[0.06em] text-paper"
+                className="btn-press flex min-h-[44px] w-full items-center justify-center bg-ink px-4 font-mono text-[14px] font-semibold uppercase tracking-[0.06em] text-paper"
               >
                 Request a demo
-              </a>
+              </Link>
             </motion.div>
           </motion.div>
         )}
