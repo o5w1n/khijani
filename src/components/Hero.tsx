@@ -26,7 +26,7 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-8">
             <h1
-              className="font-display font-black text-gold leading-[0.95] tracking-[-0.02em] text-balance"
+              className="font-display font-normal text-gold leading-[0.95] tracking-[-0.02em] text-balance"
               style={{ fontSize: "clamp(42px, 8vw, 112px)" }}
             >
               Structured critical thinking for{" "}

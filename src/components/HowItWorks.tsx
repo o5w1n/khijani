@@ -3,7 +3,6 @@
 import { useState, useRef } from "react";
 import type { CSSProperties } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Reveal } from "@/components/Reveal";
 
 const steps = [
   {
@@ -76,7 +75,7 @@ export default function HowItWorks() {
   }
 
   return (
-    <section id="how-it-works" className="relative bg-paper py-24 md:py-32 overflow-hidden">
+    <section id="how-it-works" className="relative bg-paper pt-20 md:pt-24 pb-12 md:pb-16 overflow-hidden">
       <div
         className="absolute inset-0 pointer-events-none select-none"
         aria-hidden="true"
@@ -93,7 +92,7 @@ export default function HowItWorks() {
           <path d={AFRICA_PATH} transform="translate(8,8)" strokeWidth="0.75" />
         </svg>
       </div>
-      <div className="relative z-10 max-w-[1680px] mx-auto px-5 md:px-8 lg:px-10 space-y-20">
+      <div className="relative z-10 max-w-[1680px] mx-auto px-5 md:px-8 lg:px-10 space-y-12 md:space-y-14">
         {/* Four steps + single unboxed app preview */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-6">
@@ -179,11 +178,7 @@ export default function HowItWorks() {
         </div>
 
         {/* Khijani Index: one sample profile, no compare toggle */}
-        <Reveal
-          y={24}
-          duration={0.65}
-          className="relative bg-green-deep text-paper p-8 md:p-14 overflow-hidden"
-        >
+        <div className="relative bg-green-deep text-paper p-8 md:p-14 overflow-hidden">
           <div className="kente-rule absolute top-0 left-0 right-0" aria-hidden="true" />
           <div className="absolute inset-0 bg-noise opacity-25" aria-hidden="true" />
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -234,7 +229,7 @@ export default function HowItWorks() {
               })}
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

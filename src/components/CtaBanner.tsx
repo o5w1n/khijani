@@ -7,27 +7,27 @@ import { WHATSAPP_URL } from "@/lib/site";
 
 export default function CtaBanner() {
   return (
-    <section className="relative bg-green-deep overflow-hidden">
+    <section className="relative bg-green-deep overflow-x-clip">
       <div className="kente-rule" aria-hidden="true" />
       <div className="absolute inset-0 pointer-events-none bg-noise opacity-25" aria-hidden="true" />
 
-      {/* Right-edge brand watermark */}
+      {/* Right-edge brand watermark spanning CTA into Footer */}
       <div
-        className="hidden sm:flex absolute inset-y-0 right-0 items-center pointer-events-none select-none overflow-hidden"
+        className="hidden sm:block absolute top-[-60px] right-[-140px] md:right-[-110px] z-[15] pointer-events-none select-none"
         aria-hidden="true"
       >
         <Image
           src="/images/footer-mark.png"
           alt=""
-          width={720}
-          height={720}
+          width={960}
+          height={960}
           quality={75}
-          sizes="40vw"
-          className="h-[120%] w-auto object-contain translate-x-1/4 opacity-20"
+          sizes="(max-width: 768px) 760px, 960px"
+          className="h-[720px] md:h-[920px] w-auto object-contain opacity-20"
         />
       </div>
 
-      <div className="relative z-10 max-w-[1680px] mx-auto px-5 md:px-8 lg:px-10 py-24 md:py-28">
+      <div className="relative z-20 max-w-[1680px] mx-auto px-5 md:px-8 lg:px-10 py-24 md:py-28">
         <Reveal y={24} duration={0.65} className="max-w-[760px]">
           <h2
             className="font-display font-bold text-paper leading-[1.06] text-balance mb-6"

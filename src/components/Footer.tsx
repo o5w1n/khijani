@@ -17,7 +17,7 @@ const footerLinks: Record<string, { label: string; href: string; external?: bool
   ],
   Resources: [
     { label: "Conundrums", href: "/#conundrums" },
-    { label: "Pilots", href: "/#pilots" },
+    { label: "Our Journey", href: "/#pilots" },
     { label: "Questions", href: "/#faq" },
   ],
   Legal: [
@@ -29,17 +29,15 @@ const footerLinks: Record<string, { label: string; href: string; external?: bool
 
 export default function Footer() {
   return (
-    <footer className="bg-paper">
-      <div className="kente-rule" aria-hidden="true" />
-
-      <div className="max-w-[1680px] mx-auto px-5 md:px-8 lg:px-10 py-16 md:py-20">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10 pb-14 hairline-b">
+    <footer className="relative bg-green-deep text-paper">
+      <div className="relative z-20 max-w-[1680px] mx-auto px-5 md:px-8 lg:px-10 py-16 md:py-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10 pb-14 border-b border-paper/15">
           {/* Colophon + direct contact */}
           <div className="sm:col-span-2 md:col-span-1 space-y-5">
             <Link href="/" className="inline-flex min-h-[40px] items-center">
-              <BrandMark />
+              <BrandMark variant="dark" />
             </Link>
-            <p className="text-[16px] italic text-ink-faint leading-[1.65] max-w-[260px]">
+            <p className="text-[16px] italic text-paper/80 leading-[1.65] max-w-[260px]">
               Structured critical thinking lessons and Cascade Games for
               African classrooms.
             </p>
@@ -47,7 +45,7 @@ export default function Footer() {
               <p>
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="inline-flex min-h-[40px] items-center text-green font-medium underline underline-offset-4 decoration-green/40 hover:text-terra-ink hover:decoration-terra-ink"
+                  className="inline-flex min-h-[40px] items-center text-gold font-medium underline underline-offset-4 decoration-gold/50 hover:text-paper hover:decoration-paper"
                 >
                   {CONTACT_EMAIL}
                 </a>
@@ -57,7 +55,7 @@ export default function Footer() {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[40px] items-center text-ink-soft hover:text-terra-ink"
+                  className="inline-flex min-h-[40px] items-center text-paper/85 hover:text-gold"
                 >
                   WhatsApp: {WHATSAPP_NUMBER}
                 </a>
@@ -68,21 +66,21 @@ export default function Footer() {
           {/* Link departments */}
           {Object.entries(footerLinks).map(([group, links]) => (
             <div key={group}>
-              <p className="folio text-ink-faint mb-3">{group}</p>
+              <p className="folio text-gold mb-3">{group}</p>
               <ul className="space-y-0.5">
                 {links.map((link) => (
                   <li key={link.label}>
                     {link.external ? (
                       <a
                         href={link.href}
-                        className="inline-flex min-h-[40px] items-center text-[14px] text-ink-soft hover:text-terra-ink hover:italic transition-colors duration-200"
+                        className="inline-flex min-h-[40px] items-center text-[14px] text-paper/85 hover:text-gold hover:italic transition-colors duration-200"
                       >
                         {link.label}
                       </a>
                     ) : (
                       <Link
                         href={link.href}
-                        className="inline-flex min-h-[40px] items-center text-[14px] text-ink-soft hover:text-terra-ink hover:italic transition-colors duration-200"
+                        className="inline-flex min-h-[40px] items-center text-[14px] text-paper/85 hover:text-gold hover:italic transition-colors duration-200"
                       >
                         {link.label}
                       </Link>
@@ -96,10 +94,10 @@ export default function Footer() {
 
         {/* Imprint line */}
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-baseline justify-between gap-4">
-          <p className="text-[14px] italic text-ink-faint">
+          <p className="text-[14px] italic text-paper/70">
             © {new Date().getFullYear()} Khijani Africa. All rights reserved.
           </p>
-          <p className="folio text-ink-faint">Accra, Ghana</p>
+          <p className="folio text-paper/70">Accra, Ghana</p>
         </div>
       </div>
     </footer>

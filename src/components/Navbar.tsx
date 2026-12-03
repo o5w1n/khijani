@@ -8,7 +8,7 @@ import BrandMark from "@/components/BrandMark";
 const navLinks = [
   { label: "How It Works", href: "/#how-it-works", sectionId: "how-it-works" },
   { label: "Conundrums", href: "/#conundrums", sectionId: "conundrums" },
-  { label: "Pilots", href: "/#pilots", sectionId: "pilots" },
+  { label: "Our Journey", href: "/#pilots", sectionId: "pilots" },
 ];
 
 const NAV_LINK_CLS =

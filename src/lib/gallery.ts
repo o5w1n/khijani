@@ -1,4 +1,5 @@
 import type { ArcItem } from "@/components/ui/arc-gallery";
+import type { PhantomGalleryItem } from "@/components/ui/cue-phantom-infinite-gallery";
 
 export interface GalleryPhoto {
   src: string;
@@ -229,3 +230,14 @@ export const ARC_GALLERY_ITEMS: ArcItem[] = [
     href: "/gallery#second-pilot",
   },
 ];
+
+export const PHANTOM_GALLERY_ITEMS: PhantomGalleryItem[] =
+  GALLERY_CHAPTERS.flatMap((chapter) =>
+    chapter.photos.map((photo) => ({
+      src: photo.src,
+      title: chapter.title,
+      subtitle: chapter.period,
+      desc: photo.caption,
+      chapterId: chapter.id,
+    }))
+  );

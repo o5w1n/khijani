@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Reveal } from "@/components/Reveal";
 
 interface ConundrumItem {
   id: string;
@@ -114,7 +113,7 @@ export default function Conundrums() {
   const [lead, ...rest] = items;
 
   return (
-    <section ref={sectionRef} id="conundrums" className="relative bg-paper-deep py-24 md:py-32 overflow-hidden">
+    <section ref={sectionRef} id="conundrums" className="relative bg-paper-deep pt-14 md:pt-20 pb-20 md:pb-24 overflow-hidden">
       <div
         className="absolute inset-0 pointer-events-none select-none"
         aria-hidden="true"
@@ -133,7 +132,7 @@ export default function Conundrums() {
       </div>
       <div className="relative z-10 max-w-[1680px] mx-auto px-5 md:px-8 lg:px-10 space-y-12">
         {/* Section header — original Briefs typography */}
-        <Reveal margin="-60px" className="pb-6 hairline-b">
+        <div className="pb-6 hairline-b">
           <p className="folio text-green mb-4">Conundrums</p>
           <h2
             className="font-display font-bold text-ink leading-[1.05] text-balance max-w-2xl"
@@ -142,7 +141,7 @@ export default function Conundrums() {
             Six real African dilemmas built for{" "}
             <span className="italic font-medium">debate.</span>
           </h2>
-        </Reveal>
+        </div>
 
         {/* Inverted D3 Asymmetric Broadsheet Mosaic */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
