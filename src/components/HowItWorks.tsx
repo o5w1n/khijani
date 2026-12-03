@@ -128,7 +128,7 @@ export default function HowItWorks() {
                   >
                     <span
                       className="font-display font-light text-terra-ink leading-[0.8] tracking-tight shrink-0"
-                      style={{ fontSize: "clamp(40px, 4.5vw, 60px)" }}
+                      style={{ fontSize: "clamp(48px, 6vw, 84px)" }}
                     >
                       {item.num}
                     </span>

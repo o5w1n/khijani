@@ -32,7 +32,7 @@ export default function JourneyGallery() {
             </h2>
           </div>
           <div className="flex flex-col sm:items-end gap-1">
-            <p className="text-[16px] text-ink-soft max-w-[44ch] sm:text-right">
+            <p className="text-[16px] text-ink-soft leading-[1.7] max-w-[44ch] sm:text-right">
               Two school pilots in Accra, including Wonder Heights International School, and Hult Prize Ghana 2026.
             </p>
             <p className="folio text-green">

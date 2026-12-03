@@ -3,6 +3,12 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 
+// MKT-2: photos go through Next's image optimizer (resized, AVIF/WebP), never the
+// multi-megabyte originals in public/. Widths must be one of Next's default sizes.
+function optimizedSrc(src: string, width: 750 | 1200): string {
+  return `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=75`;
+}
+
 export type ArcItem = {
   /** The picture. */
   image: string;
@@ -233,7 +239,7 @@ export function ArcGallery({
       const img = new Image();
       img.crossOrigin = "anonymous";
       img.decoding = "async";
-      img.src = encodeURI(it.image);
+      img.src = optimizedSrc(it.image, 1200);
       return img;
     });
     const textures = items.map(() => gl.createTexture()!);
@@ -682,7 +688,8 @@ export function ArcGallery({
                 </p>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={it.image}
+                  src={optimizedSrc(it.image, 750)}
+                  loading="lazy"
                   alt={it.title}
                   className="w-full aspect-[4/3] object-cover bg-paper-deep"
                 />

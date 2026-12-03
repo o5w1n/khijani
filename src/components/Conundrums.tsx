@@ -156,8 +156,8 @@ export default function Conundrums() {
             <div className="space-y-4">
               <p className="folio text-green">{lead.theme}</p>
               <h3
-                className="font-display font-bold text-ink leading-[1.08]"
-                style={{ fontSize: "clamp(26px, 3vw, 36px)" }}
+                className="font-display font-semibold text-ink leading-[1.15]"
+                style={{ fontSize: "clamp(21px, 2.6vw, 30px)" }}
               >
                 {lead.title}
               </h3>
@@ -185,7 +185,7 @@ export default function Conundrums() {
                 <p className="folio text-gold">{c.theme}</p>
                 <h3
                   className="font-display font-semibold text-paper leading-[1.15]"
-                  style={{ fontSize: "clamp(20px, 2.2vw, 25px)" }}
+                  style={{ fontSize: "clamp(21px, 2.6vw, 30px)" }}
                 >
                   {c.title}
                 </h3>

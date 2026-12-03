@@ -18,7 +18,7 @@ export default function Hero() {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(24,28,24,0.18) 0%, rgba(24,28,24,0.42) 45%, rgba(17,24,19,0.92) 100%)",
+            "linear-gradient(180deg, rgba(24,28,24,0.15) 0%, rgba(24,28,24,0.35) 18%, rgba(17,24,19,0.8) 38%, rgba(17,24,19,0.92) 100%)",
         }}
         aria-hidden="true"
       />
@@ -27,7 +27,7 @@ export default function Hero() {
           <div className="lg:col-span-8">
             <h1
               className="font-display font-black text-gold leading-[0.95] tracking-[-0.02em] text-balance"
-              style={{ fontSize: "clamp(40px, 6vw, 84px)" }}
+              style={{ fontSize: "clamp(42px, 8vw, 112px)" }}
             >
               Structured critical thinking for{" "}
               <span className="italic font-semibold text-paper">African classrooms.</span>

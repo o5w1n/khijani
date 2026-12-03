@@ -31,7 +31,7 @@ export default function CtaBanner() {
         <Reveal y={24} duration={0.65} className="max-w-[760px]">
           <h2
             className="font-display font-bold text-paper leading-[1.06] text-balance mb-6"
-            style={{ fontSize: "clamp(34px, 5vw, 60px)" }}
+            style={{ fontSize: "clamp(34px, 5.5vw, 64px)" }}
           >
             See how Khijani works in{" "}
             <span className="italic font-medium">your classroom.</span>
