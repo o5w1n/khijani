@@ -21,7 +21,7 @@
 body {
   color: var(--ink-soft);
   background: var(--paper);
-  font-family: var(--font-newsreader), Georgia, serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
 ::selection {
@@ -31,10 +31,10 @@ body {
 
 @layer utilities {
   .font-display {
-    font-family: var(--font-fraunces), Georgia, serif;
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
   }
   .font-body {
-    font-family: var(--font-newsreader), Georgia, serif;
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
   }
   /* Signature kente-derived tricolor rule */
   .kente-rule {

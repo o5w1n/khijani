@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Newsreader, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import MotionProvider from "@/components/MotionProvider";
 import "./globals.css";
 import {
@@ -43,29 +43,18 @@ const STRUCTURED_DATA = {
   ],
 } as const;
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: "variable",
-  style: ["normal", "italic"],
-  variable: "--font-fraunces",
+// Geist, as on the original v1 Khijani site (Oswin, 2026-12-03).
+const geistSans = localFont({
+  src: "./fonts/GeistVF.woff",
+  variable: "--font-geist-sans",
+  weight: "100 900",
   display: "swap",
-  axes: ["opsz"],
-  adjustFontFallback: false,
 });
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  weight: "variable",
-  style: ["normal", "italic"],
-  variable: "--font-newsreader",
-  display: "swap",
-  adjustFontFallback: false,
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "600"],
+const geistMono = localFont({
+  src: "./fonts/GeistMonoVF.woff",
   variable: "--font-mono",
+  weight: "100 900",
   display: "swap",
 });
 
@@ -97,7 +86,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${fraunces.variable} ${newsreader.variable} ${jetbrainsMono.variable} font-body antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} font-body antialiased`}
       >
         <a
           href="#main-content"
